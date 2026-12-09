@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Bee Manx brand palette ─────────────────────────────── */
+  --color-butter: #fef47a;        /* signature soft yellow */
+  --color-butter-soft: #fef9c0;
+  --color-honey: #e7c208;         /* golden accent */
+  --color-honey-deep: #b8960a;
+  --color-cream: #fffcf0;         /* warm cream background */
+  --color-parchment: #f4e8cc;     /* parchment tone */
+  --color-parchment-deep: #e8d8ae;
+  --color-charcoal: #24221d;      /* primary text */
+  --color-charcoal-soft: #4a463c;
+  --color-meadow: #567044;        /* countryside green */
+  --color-meadow-deep: #3f5532;
+  --color-earth: #7a5c3e;         /* earthy brown */
+  --color-manx: #c51d29;          /* Manx red (sparing) */
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-display: var(--font-dalelands), Georgia, serif;
+  --font-body: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Decorative ─────────────────────────────────────────── */
+  --shadow-soft: 0 2px 14px -4px rgb(36 34 29 / 0.12);
+  --shadow-lift: 0 10px 30px -10px rgb(36 34 29 / 0.22);
+  --radius-card: 0.375rem 1.25rem 0.375rem 1.25rem; /* hand-cut card feel */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  /* subtle paper texture built from layered gradients — no image needed */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgb(231 194 8 / 0.04), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 100%, rgb(86 112 68 / 0.04), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(36 34 29 / 0.012) 3px 4px);
+}
+
+::selection {
+  background: var(--color-butter);
+  color: var(--color-charcoal);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* ── Focus & accessibility ────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--color-meadow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ── Decorative helpers ───────────────────────────────────── */
+
+/* Hand-drawn wobbly underline for headings */
+.underline-sketch {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 20 3 40 7 T 78 7 T 118 6' fill='none' stroke='%23E7C208' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.32em;
+  padding-bottom: 0.22em;
+}
+
+/* Dotted bee flight-path divider */
+.flight-path {
+  background-image: radial-gradient(circle, var(--color-honey-deep) 1.6px, transparent 1.7px);
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 14px;
+  opacity: 0.55;
+}
+
+/* Paper edge between sections — gentle scallop */
+.edge-scallop {
+  --scallop-color: var(--color-cream);
+  height: 22px;
+  background-image: radial-gradient(circle at 10px -4px, transparent 14px, var(--scallop-color) 15px);
+  background-size: 24px 22px;
+  background-repeat: repeat-x;
+}
+
+/* Honeycomb pattern block (decorative backgrounds) */
+.honeycomb-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23E7C208' stroke-opacity='0.16'%3E%3Cpath d='M28 0 L56 16 V50 L28 66 L0 50 V16 Z'/%3E%3Cpath d='M28 66 L56 82 V116 L28 132 L0 82 V50'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Gentle wandering flight for decorative bees */
+@keyframes bee-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  20%      { transform: translate(4vw, -3vh) rotate(4deg); }
+  40%      { transform: translate(7vw, 1vh) rotate(-3deg); }
+  60%      { transform: translate(2vw, 4vh) rotate(5deg); }
+  80%      { transform: translate(-3vw, 1vh) rotate(-4deg); }
+}
+@keyframes bee-drift-alt {
+  0%, 100% { transform: translate(0, 0) rotate(4deg); }
+  25%      { transform: translate(-5vw, 3vh) rotate(-5deg); }
+  50%      { transform: translate(-2vw, -4vh) rotate(3deg); }
+  75%      { transform: translate(4vw, -1vh) rotate(-4deg); }
+}
+.bee-float {
+  animation: bee-drift 18s ease-in-out infinite;
+}
+.bee-float-slow {
+  animation: bee-drift-alt 26s ease-in-out infinite;
+}
+
+/* Wildflower sway */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%      { transform: rotate(2.5deg); }
+}
+.flower-sway {
+  transform-origin: bottom center;
+  animation: sway 7s ease-in-out infinite;
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Hand-drawn style border */
+.border-sketch {
+  border: 2px solid var(--color-charcoal);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* Reduced motion — keep it calm for everyone */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
