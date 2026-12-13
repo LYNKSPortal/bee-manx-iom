@@ -186,7 +186,7 @@ export const products: Product[] = [
   },
   {
     slug: "bs-honey-bees-national-2-1-14-x-12-poly-nuc-box",
-    name: "BS Honey Bees National 2-1 14” x 12” Poly Nuc Box",
+    name: "BS Honey Bees National 2-1 14 x 12 inch Poly Nuc Box",
     category: "Poly Nuc",
     department: "beehives-nucs",
     pricePence: 9400,
@@ -2527,7 +2527,7 @@ export const products: Product[] = [
   },
   {
     slug: "190-ml-food-jars-1-2-lb-63-mm-neck",
-    name: "190 ML FOOD JARS (½ LB) (63 MM NECK)",
+    name: "190 ML FOOD JARS (1/2 LB) (63 MM NECK)",
     category: "Jars",
     department: "honey-jars-accessories",
     pricePence: 5491,
@@ -2991,7 +2991,7 @@ export const products: Product[] = [
   },
   {
     slug: "b-s-national-galvanised-steel-queen-excluder-460mm2",
-    name: "B.S National Galvanised Steel Queen Excluder - 460mm²",
+    name: "B.S National Galvanised Steel Queen Excluder - 460mm square",
     category: "Hive Accessories",
     department: "tools-equipment",
     pricePence: 553,
@@ -3005,7 +3005,7 @@ export const products: Product[] = [
   {
     slug: "b-s-national-plastic-queen-excluder-460mm2",
     options: [{ label: "Option", values: ["Quantity 1","Quantity 10"] }],
-    name: "B.S National Plastic Queen Excluder - 460mm²",
+    name: "B.S National Plastic Queen Excluder - 460mm square",
     category: "Hive Accessories",
     department: "tools-equipment",
     pricePence: 417,
@@ -3018,7 +3018,7 @@ export const products: Product[] = [
   },
   {
     slug: "b-s-national-porter-bee-escape-crown-board-460mm2",
-    name: "B.S National Porter Bee Escape Crown Board - 460mm²",
+    name: "B.S National Porter Bee Escape Crown Board - 460mm square",
     category: "Hive Accessories",
     department: "tools-equipment",
     pricePence: 893,
