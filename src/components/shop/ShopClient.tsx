@@ -63,6 +63,9 @@ export default function ShopClient({
               .toLowerCase()
               .includes(query.trim().toLowerCase()))
       )
+      .sort((a, b) =>
+        Number(b.availability === "in-stock") - Number(a.availability === "in-stock")
+      )
       // collapse size variants into a single card per group
       .filter((p) => {
         const k = p.variantGroup ?? variantKey(p.name);
