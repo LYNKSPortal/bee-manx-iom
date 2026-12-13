@@ -12,6 +12,7 @@ import ProductImage from "./ProductImage";
 
 const availabilityLabel: Record<Product["availability"], string> = {
   "in-stock": "In stock",
+  "out-of-stock": "Out of stock",
   "to-order": "Available to order",
   enquire: "Ask us about this",
 };
@@ -56,7 +57,7 @@ export default function ProductCard({ product }: { product: Product }) {
               : formatPrice(product.pricePence)}
           </p>
           <p className="text-[10px] font-semibold text-charcoal-soft sm:text-xs">
-            {availabilityLabel[product.availability]}
+            {availabilityLabel[variants.some((p) => p.availability === "in-stock") ? "in-stock" : product.availability]}
             {optionCount > 1 && ` · ${optionCount} options`}
           </p>
           <Link

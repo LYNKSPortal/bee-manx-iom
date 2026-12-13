@@ -65,7 +65,7 @@ export default function ShopClient({
       )
       // collapse size variants into a single card per group
       .filter((p) => {
-        const k = variantKey(p.name);
+        const k = p.variantGroup ?? variantKey(p.name);
         if (seen.has(k)) return false;
         seen.add(k);
         return true;

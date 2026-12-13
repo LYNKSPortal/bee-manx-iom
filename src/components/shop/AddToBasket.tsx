@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useBasket } from "@/lib/basket";
+import { getProduct } from "@/lib/products";
 
 export default function AddToBasket({ slug, compact = false }: { slug: string; compact?: boolean }) {
   const { add } = useBasket();
@@ -12,6 +13,14 @@ export default function AddToBasket({ slug, compact = false }: { slug: string; c
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
   };
+
+  if (getProduct(slug)?.availability === "out-of-stock") {
+    return (
+      <button type="button" disabled className="rounded-[14px_4px_14px_4px] border-2 border-charcoal/25 bg-parchment px-6 py-3 font-semibold text-charcoal-soft disabled:cursor-not-allowed">
+        Out of stock
+      </button>
+    );
+  }
 
   if (compact) {
     return (

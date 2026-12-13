@@ -87,6 +87,13 @@ export default async function ProductPage({
             <p className="mt-3 text-2xl font-bold text-charcoal">
               {formatPrice(product.pricePence)}
             </p>
+            <p className="mt-2 text-sm font-semibold text-charcoal-soft">
+              {product.availability === "out-of-stock"
+                ? "Out of stock"
+                : product.availability === "in-stock"
+                  ? "In stock"
+                  : product.availability === "to-order" ? "Available to order" : "Ask us about this"}
+            </p>
             {variantsOf(product).length > 1 && (
               <div className="mt-6">
                 <p className="mb-2 text-sm font-bold uppercase tracking-[0.14em] text-meadow">
@@ -104,9 +111,10 @@ export default async function ProductPage({
                             : "border-charcoal/25 bg-cream text-charcoal hover:border-charcoal hover:bg-butter-soft"
                         }`}
                       >
-                        {variantLabel(v.name)}
+                        {v.variantName ?? variantLabel(v.name)}
                         <span className="ml-2 text-sm font-normal opacity-70">
                           {formatPrice(v.pricePence)}
+                          {v.availability === "out-of-stock" && " · Out of stock"}
                         </span>
                       </Link>
                     </li>
