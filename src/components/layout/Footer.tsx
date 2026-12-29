@@ -11,7 +11,7 @@ export default function Footer() {
           {/* brand */}
           <div>
             <Image
-              src="/images/logo.jpg"
+              src="/logo/landscape-version.jpg"
               alt="Bee Manx"
               width={2000}
               height={692}

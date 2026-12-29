@@ -27,7 +27,7 @@ export default function Header() {
           {/* shop-signage logo */}
           <Link href="/" className="shrink-0" aria-label="Bee Manx, home">
             <Image
-              src="/images/logo.jpg"
+              src="/logo/landscape-version.jpg"
               alt="Bee Manx"
               width={2000}
               height={692}
